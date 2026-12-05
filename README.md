@@ -1,6 +1,6 @@
 # Laravel Inventory System
 
-An inventory and stock management app built with **Laravel 11** and **MySQL**: products, categories, signed stock movements, low-stock alerts.
+An inventory and stock management app built with **Laravel** (11, 12 or 13) and **MySQL** (SQLite works out of the box): products, categories, signed stock movements, low-stock alerts.
 
 ## Features
 
@@ -12,15 +12,30 @@ An inventory and stock management app built with **Laravel 11** and **MySQL**: p
 
 ## Setup
 
+Requires PHP 8.2+ and Composer.
+
 ```bash
 composer create-project laravel/laravel inventory
-# copy this repo's app/, routes/, database/ and resources/ over it
-cp .env.example .env   # set DB_DATABASE, DB_USERNAME, DB_PASSWORD
-php artisan migrate
+cd inventory
+```
+
+Copy this repo's `app/`, `routes/`, `database/`, `resources/` and `tests/` folders over the new project (accept overwriting), then:
+
+```bash
+rm tests/Feature/ExampleTest.php   # the stock example test expects the default welcome page
+php artisan migrate --seed
 php artisan serve
 ```
 
-Seed a category first (e.g. `Category::create(['name' => 'Accessories'])` in tinker), then add products from the UI.
+A fresh Laravel project uses SQLite by default, so no database setup is needed. To use MySQL instead, set `DB_CONNECTION=mysql` and the `DB_*` values in `.env` and create the database before running `php artisan migrate`.
+
+`--seed` creates four starter categories (Accessories, Displays, Ergonomics, Storage), so you can add products from the UI right away.
+
+## Tests
+
+```bash
+php artisan test
+```
 
 ## Structure
 
@@ -37,4 +52,4 @@ This repository contains the application code (not a full Laravel skeleton).
 
 ## Development note
 
-Written against Laravel 11 / PHP 8.2 conventions and statically reviewed; not yet executed in a live environment. Please open an issue if the setup hits a snag.
+Tested on a fresh Laravel 13 project (PHP 8.x, SQLite): feature tests cover the full create / update / delete flow, validation and page rendering, and the dev server serves the pages. The MySQL connection itself was not exercised, only Laravel's database layer on SQLite.
