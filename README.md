@@ -2,6 +2,10 @@
 
 An inventory and stock management app built with **Laravel** (11, 12 or 13) and **MySQL** (SQLite works out of the box): products, categories, signed stock movements, low-stock alerts.
 
+## Screenshots
+
+![Inventory](screenshots/inventory.png)
+
 ## Features
 
 - Products with SKU, category, unit price (stored as integer cents) and reorder level
