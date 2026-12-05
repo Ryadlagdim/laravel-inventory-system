@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory System</title>
+    <style>
+        :root { --bg:#0f111a; --card:#181c2b; --text:#e6e9f0; --muted:#9aa3b2; --accent:#66d9a8; --danger:#ff6b6b; --warn:#ffd166; }
+        * { box-sizing: border-box; }
+        body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); margin:0; }
+        main { max-width:1000px; margin:28px auto; padding:0 20px; }
+        table { width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; }
+        th, td { padding:10px 14px; text-align:left; }
+        th { background:#20253a; }
+        tr:nth-child(even) { background:#1b1f31; }
+        input, select { padding:9px 12px; border-radius:8px; border:1px solid #2a3050; background:#12152a; color:var(--text); }
+        button { padding:9px 16px; border-radius:8px; border:none; background:var(--accent); color:#0b0d14; font-weight:700; cursor:pointer; }
+        button.danger { background:var(--danger); }
+        form.inline { display:inline; }
+        .form-row { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 24px; }
+        .flash { color:var(--accent); } .errors { color:var(--danger); }
+        .low { color:var(--warn); font-weight:700; }
+        .banner { background:var(--card); border-left:4px solid var(--warn); padding:12px 18px; border-radius:8px; margin-bottom:18px; }
+    </style>
+</head>
+<body>
+<main>
+    @if (session('success')) <p class="flash">{{ session('success') }}</p> @endif
+    @if ($errors->any())
+        <div class="errors">@foreach ($errors->all() as $error) <p>{{ $error }}</p> @endforeach</div>
+    @endif
+    @yield('content')
+</main>
+</body>
+</html>
