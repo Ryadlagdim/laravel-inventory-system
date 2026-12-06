@@ -57,3 +57,7 @@ This repository contains the application code (not a full Laravel skeleton).
 ## Development note
 
 Tested on a fresh Laravel 13 project (PHP 8.x, SQLite): feature tests cover the full create / update / delete flow, validation and page rendering, and the dev server serves the pages. The MySQL connection itself was not exercised, only Laravel's database layer on SQLite.
+
+## Responsive layout
+
+The views adapt to phones (375px), tablets (768px) and desktops: forms wrap, tables scroll horizontally inside their container, and buttons keep touch-friendly sizes.

@@ -21,6 +21,17 @@
         .flash { color:var(--accent); } .errors { color:var(--danger); }
         .low { color:var(--warn); font-weight:700; }
         .banner { background:var(--card); border-left:4px solid var(--warn); padding:12px 18px; border-radius:8px; margin-bottom:18px; }
+    
+        .tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; }
+        .tablewrap table { min-width:640px; }
+        td form.inline { display:inline-flex; gap:6px; align-items:center; margin:2px 0; }
+        td { white-space:nowrap; }
+        button, input, select { min-height:40px; font-size:16px; }
+        .form-row input, .form-row select { flex:1 1 140px; min-width:0; }
+        .form-row button { flex:1 1 100%; }
+        h1 { font-size:clamp(24px,6vw,32px); }
+        @media (min-width:700px) { .form-row button { flex:0 0 auto; } }
+        @media (max-width:600px) { main { margin:16px auto; padding:0 14px; } th, td { padding:8px 10px; } }
     </style>
 </head>
 <body>

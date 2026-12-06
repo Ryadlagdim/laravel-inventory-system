@@ -23,7 +23,7 @@
     </form>
 </div>
 
-<table>
+<div class="tablewrap"><table>
     <tr><th>SKU</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
     @foreach ($products as $product)
         @php $stock = (int) $product->stock; @endphp
@@ -48,7 +48,7 @@
             </td>
         </tr>
     @endforeach
-</table>
+</table></div>
 
 {{ $products->links() }}
 @endsection
