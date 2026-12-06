@@ -50,5 +50,5 @@
     @endforeach
 </table></div>
 
-{{ $products->links() }}
+{{ $products->links('pagination::bootstrap-4') }}
 @endsection

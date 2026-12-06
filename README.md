@@ -6,6 +6,10 @@ An inventory and stock management app built with **Laravel** (11, 12 or 13) and 
 
 ![Inventory](screenshots/inventory.png)
 
+On a 375px phone:
+
+<img src="screenshots/mobile.png" alt="Mobile view" width="260">
+
 ## Features
 
 - Products with SKU, category, unit price (stored as integer cents) and reorder level
@@ -60,4 +64,4 @@ Tested on a fresh Laravel 13 project (PHP 8.x, SQLite): feature tests cover the 
 
 ## Responsive layout
 
-The views adapt to phones (375px), tablets (768px) and desktops: forms wrap, tables scroll horizontally inside their container, and buttons keep touch-friendly sizes.
+Verified on a fresh Laravel install (tests pass, pages loaded in Chrome at 375, 768 and 1280px, no console errors). The views adapt to phones (375px), tablets (768px) and desktops: forms wrap, tables scroll horizontally inside their container, and buttons keep touch-friendly sizes.

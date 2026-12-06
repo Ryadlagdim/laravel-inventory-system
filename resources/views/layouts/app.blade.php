@@ -32,6 +32,10 @@
         h1 { font-size:clamp(24px,6vw,32px); }
         @media (min-width:700px) { .form-row button { flex:0 0 auto; } }
         @media (max-width:600px) { main { margin:16px auto; padding:0 14px; } th, td { padding:8px 10px; } }
+            .pagination { list-style:none; display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:18px 0; }
+        .pagination li > a, .pagination li > span { display:inline-block; min-width:40px; min-height:40px; line-height:40px; text-align:center; padding:0 12px; border-radius:8px; background:var(--card); color:var(--text); text-decoration:none; }
+        .pagination li.active > span { background:var(--accent); color:#0b0d14; font-weight:700; }
+        .pagination li.disabled > span { color:var(--muted); opacity:.6; }
     </style>
 </head>
 <body>
